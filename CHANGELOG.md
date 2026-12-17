@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.17.1](https://github.com/neil-jay/lyrics-with-joyful-lips/compare/v1.17.0...v1.17.1) (2026-12-17)
+
+### Styling
+
+* add animated effects to app test link and CTA ([f12cc25](https://github.com/neil-jay/lyrics-with-joyful-lips/commit/f12cc25df7cb8e9f25efc6b38a7ea19f05658a4d))
+
+### Maintenance
+
+* **release:** 1.17.0 ([4e7ad3f](https://github.com/neil-jay/lyrics-with-joyful-lips/commit/4e7ad3f69ca53f1941a3e9666c1a769d903427a9))
+
 ## [1.17.0](https://github.com/neil-jay/lyrics-with-joyful-lips/compare/v1.16.1...v1.17.0) (2026-12-17)
 
 ### Features
