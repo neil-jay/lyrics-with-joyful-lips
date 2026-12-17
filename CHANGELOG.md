@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.17.0](https://github.com/neil-jay/lyrics-with-joyful-lips/compare/v1.16.1...v1.17.0) (2026-12-17)
+
+### Features
+
+* add Google Play app testing link to site ([82e097b](https://github.com/neil-jay/lyrics-with-joyful-lips/commit/82e097b3544fab95365b43acb8e5516ea6df3950))
+
+### Bug Fixes
+
+* **deps:** patch security vulnerabilities and update packages ([ff4093c](https://github.com/neil-jay/lyrics-with-joyful-lips/commit/ff4093cb2643af588c355010abcaa8084a0b9b8d))
+
+### CI
+
+* update GitHub Actions to latest major versions ([fd919c3](https://github.com/neil-jay/lyrics-with-joyful-lips/commit/fd919c39f9b1062760688cf99c21ca3dce20bc15))
+
+### Maintenance
+
+* **release:** 1.16.1 ([78c4d2f](https://github.com/neil-jay/lyrics-with-joyful-lips/commit/78c4d2fef3ea3512b5f5eb26da90b1ea7a11e28b))
+
 ## [1.16.1](https://github.com/neil-jay/lyrics-with-joyful-lips/compare/v1.16.0...v1.16.1) (2026-11-24)
 
 ### Documentation
