@@ -14,6 +14,7 @@ import Pagination from '@astrojs/starlight/components/Pagination.astro';
 		<nav class="links" aria-label="Site links">
 			<a href="/about/">About</a>
 			<a
+				class="app-test-footer-link"
 				href="https://play.google.com/store/apps/details?id=com.neiljay.withjoyfullips.with_joyful_lips_app"
 				target="_blank"
 				rel="noopener noreferrer">Help us test the Android app</a
@@ -78,6 +79,57 @@ import Pagination from '@astrojs/starlight/components/Pagination.astro';
 			text-decoration: underline;
 		}
 
+		@keyframes app-test-footer-shimmer {
+			from {
+				background-position: 100% 50%;
+			}
+			to {
+				background-position: -100% 50%;
+			}
+		}
+
+		.links .app-test-footer-link {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.35rem;
+			color: var(--sl-color-accent);
+			background-image: linear-gradient(
+				110deg,
+				var(--sl-color-accent) 35%,
+				var(--sl-color-accent-high) 46%,
+				var(--sl-color-white) 50%,
+				var(--sl-color-accent-high) 54%,
+				var(--sl-color-accent) 65%
+			);
+			background-size: 300% 100%;
+			background-position: 100% 50%;
+			background-clip: text;
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			text-decoration: none;
+			animation: app-test-footer-shimmer 3.6s ease-in-out infinite;
+		}
+
+		.links .app-test-footer-link::after {
+			content: '\2197';
+			display: inline-block;
+			transition: transform 180ms ease;
+			-webkit-text-fill-color: var(--sl-color-accent);
+		}
+
+		.links .app-test-footer-link:hover,
+		.links .app-test-footer-link:focus-visible {
+			animation-duration: 1.5s;
+			filter: drop-shadow(0 0 0.35rem color-mix(in oklab, var(--sl-color-accent), transparent 45%));
+			text-decoration: underline;
+			text-decoration-color: var(--sl-color-accent-high);
+		}
+
+		.links .app-test-footer-link:hover::after,
+		.links .app-test-footer-link:focus-visible::after {
+			transform: translate(2px, -2px);
+		}
+
 		.copy {
 			margin: 0;
 		}
@@ -91,6 +143,37 @@ import Pagination from '@astrojs/starlight/components/Pagination.astro';
 		.copy a:hover {
 			color: var(--sl-color-white);
 			text-decoration: none;
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			.links .app-test-footer-link,
+			.links .app-test-footer-link::after {
+				animation: none;
+				transition: none;
+			}
+
+			.links .app-test-footer-link:hover,
+			.links .app-test-footer-link:focus-visible {
+				filter: none;
+				background-position: 100% 50%;
+			}
+
+			.links .app-test-footer-link:hover::after,
+			.links .app-test-footer-link:focus-visible::after {
+				transform: none;
+			}
+		}
+
+		@media (forced-colors: active) {
+			.links .app-test-footer-link {
+				background: none;
+				color: LinkText;
+				-webkit-text-fill-color: currentColor;
+			}
+
+			.links .app-test-footer-link::after {
+				-webkit-text-fill-color: currentColor;
+			}
 		}
 	}
 </style>

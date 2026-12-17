@@ -85,6 +85,98 @@ html[data-has-hero] .hero .actions {
   }
 }
 
+@property --app-test-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes app-test-cta-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes app-test-snake {
+  to {
+    --app-test-angle: 360deg;
+  }
+}
+
+html[data-has-hero] .hero .actions .app-test-cta {
+  position: relative;
+  z-index: 0;
+  border-color: transparent;
+  animation: app-test-cta-enter 520ms cubic-bezier(0.2, 0.75, 0.3, 1) 120ms both;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+html[data-has-hero] .hero .actions .app-test-cta::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  z-index: -1;
+  padding: 2px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--app-test-angle),
+    transparent 0deg 310deg,
+    color-mix(in oklab, var(--sl-color-accent), transparent 35%) 328deg,
+    var(--sl-color-accent-high) 342deg,
+    var(--sl-color-white) 348deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: app-test-snake 3s linear infinite;
+  pointer-events: none;
+}
+
+html[data-has-hero] .hero .actions .app-test-cta::after {
+  content: '\2192';
+  display: inline-block;
+  margin-inline-start: 0.2rem;
+  transition: transform 180ms ease;
+}
+
+html[data-has-hero] .hero .actions .app-test-cta:hover,
+html[data-has-hero] .hero .actions .app-test-cta:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 0.5rem 1.25rem color-mix(in oklab, var(--sl-color-accent), transparent 78%);
+}
+
+html[data-has-hero] .hero .actions .app-test-cta:hover::after,
+html[data-has-hero] .hero .actions .app-test-cta:focus-visible::after {
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-has-hero] .hero .actions .app-test-cta,
+  html[data-has-hero] .hero .actions .app-test-cta::before,
+  html[data-has-hero] .hero .actions .app-test-cta::after {
+    animation: none;
+    transition: none;
+  }
+
+  html[data-has-hero] .hero .actions .app-test-cta::before {
+    display: none;
+  }
+
+  html[data-has-hero] .hero .actions .app-test-cta:hover,
+  html[data-has-hero] .hero .actions .app-test-cta:focus-visible,
+  html[data-has-hero] .hero .actions .app-test-cta:hover::after,
+  html[data-has-hero] .hero .actions .app-test-cta:focus-visible::after {
+    transform: none;
+  }
+}
+
 .hymn-breadcrumbs {
   color: var(--sl-color-gray-3);
   font-size: var(--sl-text-sm);
